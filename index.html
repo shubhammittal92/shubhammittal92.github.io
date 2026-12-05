@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Shubham Mittal — Software Development Engineer at Amazon. Full-stack & AI engineer building scalable web apps, LLM-powered services, and clean backends with Java, React, TypeScript and AWS." />
+<meta name="author" content="Shubham Mittal" />
+<meta property="og:title" content="Shubham Mittal — Software Engineer" />
+<meta property="og:description" content="Full-stack & AI engineer. Java · React · TypeScript · AWS · LLM applications." />
+<meta property="og:type" content="website" />
+<title>Shubham Mittal — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#070a12; --bg-2:#0c111d; --card:#111827cc; --line:#1f2a3d;
+    --ink:#e8edf6; --muted:#9aa7bd; --faint:#6b7891;
+    --accent:#6ee7ff; --accent-2:#a78bfa; --accent-3:#f0abfc;
+    --grad:linear-gradient(120deg,#6ee7ff 0%,#a78bfa 48%,#f0abfc 100%);
+    --radius:18px; --maxw:1120px;
+    --shadow:0 20px 60px -20px rgba(0,0,0,.6);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);
+    line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Sora',sans-serif;line-height:1.12;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ---- ambient background ---- */
+  .bg-orbs{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 18s ease-in-out infinite}
+  .orb.a{width:480px;height:480px;background:#6ee7ff33;top:-120px;left:-80px}
+  .orb.b{width:520px;height:520px;background:#a78bfa33;top:30%;right:-140px;animation-delay:-6s}
+  .orb.c{width:420px;height:420px;background:#f0abfc26;bottom:-120px;left:30%;animation-delay:-11s}
+  @keyframes float{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-40px) translateX(30px)}}
+  .grid-bg{position:fixed;inset:0;z-index:-1;
+    background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+    background-size:54px 54px;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 75%)}
+
+  /* ---- nav ---- */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.35s}
+  header.scrolled{background:#070a12cc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:'Sora';font-weight:800;font-size:1.15rem;letter-spacing:-.03em}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:.9rem;color:var(--muted);font-weight:500;transition:.2s;position:relative}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--grad);transition:.25s}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{padding:9px 18px;border-radius:999px;background:var(--grad);color:#05070d!important;font-weight:700;font-size:.85rem}
+  .nav-cta::after{display:none}
+  .burger{display:none;background:none;border:0;color:var(--ink);font-size:1.5rem;cursor:pointer}
+
+  /* ---- hero ---- */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative}
+  .badge{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border:1px solid var(--line);
+    border-radius:999px;background:#ffffff08;font-size:.82rem;color:var(--muted);margin-bottom:28px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 #34d39966;animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 #34d39966}70%{box-shadow:0 0 0 10px #34d39900}100%{box-shadow:0 0 0 0 #34d39900}}
+  .hero h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;margin-bottom:18px}
+  .hero .role{font-size:clamp(1.05rem,2.4vw,1.45rem);color:var(--muted);max-width:640px;margin-bottom:14px;font-weight:500}
+  .hero .sub{font-size:1.02rem;color:var(--faint);max-width:620px;margin-bottom:36px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:.95rem;transition:.25s;cursor:pointer;border:1px solid transparent}
+  .btn-primary{background:var(--grad);color:#05070d;box-shadow:0 10px 30px -8px #a78bfa66}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px -10px #a78bfa88}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);background:#ffffff06}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+  .socials{display:flex;gap:14px;margin-top:34px}
+  .socials a{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;color:var(--muted);transition:.25s;background:#ffffff06}
+  .socials a:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-3px)}
+  .socials svg{width:20px;height:20px}
+
+  /* ---- section shell ---- */
+  section{padding:92px 0;position:relative}
+  .eyebrow{font-family:'JetBrains Mono';font-size:.82rem;letter-spacing:.08em;color:var(--accent);margin-bottom:12px;text-transform:uppercase}
+  .sec-title{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:700;margin-bottom:16px}
+  .sec-intro{color:var(--muted);max-width:620px;margin-bottom:52px;font-size:1.02rem}
+
+  /* ---- about / stats ---- */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+  .about-grid p{color:var(--muted);margin-bottom:18px;font-size:1.04rem}
+  .about-grid strong{color:var(--ink);font-weight:600}
+  .stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stat{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:var(--card);backdrop-filter:blur(6px)}
+  .stat .n{font-family:'Sora';font-size:2rem;font-weight:800;line-height:1}
+  .stat .l{color:var(--faint);font-size:.86rem;margin-top:8px}
+
+  /* ---- experience timeline ---- */
+  .timeline{position:relative;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-2),transparent)}
+  .tl-item{position:relative;margin-bottom:44px}
+  .tl-item::before{content:"";position:absolute;left:-33px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);box-shadow:0 0 0 4px #6ee7ff22}
+  .tl-item .when{font-family:'JetBrains Mono';font-size:.8rem;color:var(--accent-2);margin-bottom:6px}
+  .tl-item h3{font-size:1.35rem;margin-bottom:4px}
+  .tl-item .co{color:var(--muted);font-size:.98rem;margin-bottom:18px}
+  .tl-item ul{list-style:none;display:grid;gap:14px}
+  .tl-item li{position:relative;padding-left:26px;color:var(--muted);font-size:1rem}
+  .tl-item li::before{content:"▸";position:absolute;left:0;color:var(--accent);font-size:1rem}
+  .tl-item li b{color:var(--ink);font-weight:600}
+
+  /* ---- skills ---- */
+  .skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+  .skill-card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:var(--card);transition:.3s;position:relative;overflow:hidden}
+  .skill-card::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:.3s;z-index:-1}
+  .skill-card:hover{transform:translateY(-6px);border-color:transparent}
+  .skill-card:hover::before{opacity:.08}
+  .skill-card h4{font-size:1.05rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .skill-card h4 .ic{font-size:1.3rem}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{padding:6px 13px;border-radius:999px;background:#ffffff0a;border:1px solid var(--line);font-size:.84rem;color:var(--muted);transition:.2s}
+  .skill-card:hover .chip{border-color:#ffffff22;color:var(--ink)}
+
+  /* ---- projects ---- */
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+  .proj{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:var(--card);transition:.3s;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .proj:hover{transform:translateY(-8px);border-color:var(--accent)}
+  .proj .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+  .proj .tag{font-family:'JetBrains Mono';font-size:.72rem;letter-spacing:.06em;color:var(--accent-2);text-transform:uppercase}
+  .proj h3{font-size:1.4rem;margin-bottom:12px}
+  .proj p{color:var(--muted);font-size:.97rem;margin-bottom:20px;flex:1}
+  .proj .stack{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+  .proj .stack span{font-size:.76rem;padding:4px 10px;border-radius:7px;background:#ffffff0a;border:1px solid var(--line);color:var(--faint)}
+  .proj .links{display:flex;gap:16px}
+  .proj .links a{font-size:.88rem;font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px;transition:.2s}
+  .proj .links a:hover{gap:10px}
+  .proj-icon{width:46px;height:46px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#05070d;font-weight:800;font-family:'Sora';font-size:1.2rem}
+
+  /* ---- OSS ---- */
+  .oss-list{display:grid;gap:12px}
+  .oss{display:flex;align-items:center;gap:16px;padding:18px 22px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:.25s}
+  .oss:hover{border-color:var(--accent-2);transform:translateX(6px)}
+  .oss .pr{font-family:'JetBrains Mono';font-size:.82rem;color:var(--accent);flex-shrink:0}
+  .oss .desc{color:var(--muted);font-size:.95rem;flex:1}
+  .oss .desc b{color:var(--ink)}
+  .oss .st{font-size:.74rem;padding:4px 11px;border-radius:999px;font-weight:600;flex-shrink:0}
+  .st.merged{background:#8957e522;color:#c4a7ff;border:1px solid #8957e544}
+  .st.open{background:#2ea04322;color:#7ee787;border:1px solid #2ea04344}
+
+  /* ---- contact ---- */
+  .contact{text-align:center}
+  .contact .sec-title{font-size:clamp(2rem,5vw,3.4rem)}
+  .contact p{color:var(--muted);max-width:520px;margin:0 auto 36px;font-size:1.08rem}
+  .contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--faint);font-size:.88rem}
+  footer .mono{color:var(--muted)}
+
+  /* ---- reveal anim ---- */
+  .reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---- responsive ---- */
+  @media(max-width:860px){
+    .about-grid{grid-template-columns:1fr;gap:32px}
+    .nav-links{position:fixed;inset:68px 0 auto 0;flex-direction:column;background:#070a12f5;backdrop-filter:blur(16px);
+      padding:28px 24px;gap:22px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.35s;align-items:flex-start}
+    .nav-links.open{transform:none}
+    .burger{display:block}
+    .nav-cta{align-self:stretch;text-align:center}
+  }
+  @media(max-width:520px){
+    section{padding:70px 0}
+    .stat-cards{grid-template-columns:1fr 1fr}
+    .hero-actions{width:100%}
+    .btn{flex:1;justify-content:center}
+  }
+</style>
+</head>
+<body>
+<div class="bg-orbs"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+<div class="grid-bg"></div>
+
+<header id="header">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="logo">SM<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#opensource">Open Source</a>
+        <a href="#contact" class="nav-cta">Get in touch</a>
+      </div>
+      <button class="burger" id="burger" aria-label="menu">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="badge reveal"><span class="dot"></span> Open to SDE / Full-stack · AI roles</div>
+    <h1 class="reveal">Hi, I'm Shubham.<br><span class="grad-text">I build products that ship.</span></h1>
+    <p class="role reveal">Software Development Engineer @ Amazon — full-stack & AI engineering with Java, React, TypeScript and AWS.</p>
+    <p class="sub reveal">I turn messy problems into clean, scalable systems: production AI assistants, LLM-powered services, real-time apps, and the backends that keep them fast and reliable.</p>
+    <div class="hero-actions reveal">
+      <a href="#projects" class="btn btn-primary">View my work →</a>
+      <a href="#contact" class="btn btn-ghost">Contact me</a>
+    </div>
+    <div class="socials reveal">
+      <a href="https://github.com/shubhammittal92" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7 0-.7 0-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.2-3.2 4.3 4.3 0 0 1 .1-3.2s1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5a4.3 4.3 0 0 1 .1 3.2 4.7 4.7 0 0 1 1.2 3.2c0 4.7-2.8 5.7-5.5 6 .5.3.9 1 .9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/shubham-mittal-ab165321b/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V8h3v11ZM6.5 6.7a1.8 1.8 0 1 1 0-3.5 1.8 1.8 0 0 1 0 3.5ZM19 19h-3v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V19h-3V8h2.9v1.5h.1a3.2 3.2 0 0 1 2.9-1.6c3 0 3.6 2 3.6 4.6V19Z"/></svg>
+      </a>
+      <a href="https://leetcode.com/u/ShubbhAM9111/" target="_blank" rel="noopener" aria-label="LeetCode">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2.3 7.9 7.9a3.6 3.6 0 0 0 0 5.1l5.6 5.6a1.2 1.2 0 1 0 1.7-1.7l-5.6-5.6a1.2 1.2 0 0 1 0-1.7l5.6-5.6a1.2 1.2 0 1 0-1.7-1.7Zm3.9 9.2H10a1.2 1.2 0 1 0 0 2.4h7.4a1.2 1.2 0 1 0 0-2.4Z"/><path d="m16.8 5.6-1.6 1.6 2 2a1.2 1.2 0 0 0 1.7-1.7l-2.1-1.9Z"/></svg>
+      </a>
+      <a href="mailto:shubmittal.25@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow reveal">01 — About</div>
+    <h2 class="sec-title reveal">Engineer who cares about the whole product.</h2>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm a <strong>Software Development Engineer at Amazon</strong>, working across the full stack — reusable React/TypeScript UIs on top of Java backends and AWS services. Day to day I build end-to-end product features, REST APIs, and the AI plumbing behind a production assistant.</p>
+        <p>I like the hard, unglamorous parts: chasing a <strong>90+ day latent production defect</strong> across four service layers, designing a cache that cuts response times from seconds to near-instant, and writing validation that stops bad config before it ever reaches review.</p>
+        <p>Outside work I build and ship my own products, contribute to open source, and grind algorithms — <strong>LeetCode Knight, 1,100+ problems solved</strong>. I care about code that's clean, tested, and genuinely useful.</p>
+      </div>
+      <div class="stat-cards reveal">
+        <div class="stat"><div class="n grad-text">1928</div><div class="l">LeetCode rating · Knight (top 3.87%)</div></div>
+        <div class="stat"><div class="n grad-text">1,100+</div><div class="l">DSA problems solved</div></div>
+        <div class="stat"><div class="n grad-text">6+</div><div class="l">Merged / open OSS pull requests</div></div>
+        <div class="stat"><div class="n grad-text">~17%</div><div class="l">LLM traffic served from cache I built</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow reveal">02 — Experience</div>
+    <h2 class="sec-title reveal">Where I've shipped.</h2>
+    <p class="sec-intro reveal">Real, production impact — the kind you can trace in logs, dashboards and latency graphs.</p>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="when">Aug 2025 — Present</div>
+        <h3>Software Development Engineer I</h3>
+        <div class="co">Amazon · Hyderabad, India</div>
+        <ul>
+          <li>Built a <b>full-stack self-service engineering platform</b> (React, TypeScript, Java on AWS) with reusable UI components and backend REST APIs that let teams independently onboard tools and skills to a production AI assistant.</li>
+          <li>Shipped <b>configuration-management workflows</b> with version history, side-by-side diff review, and one-click environment promotion — wiring frontend components to REST APIs, DynamoDB and S3.</li>
+          <li>Designed a <b>Redis (ElastiCache) response-caching layer</b> for an LLM service, cutting repeat-query latency from <b>8–12s to 1–2s</b> and serving ~17% of traffic from cache, with event-driven invalidation and customer-independent safeguards.</li>
+          <li>Root-caused a <b>90+ day latent production defect</b> — a content-type mismatch spanning four service layers — eliminating ~1,500 customer-facing crashes per month.</li>
+          <li>Contributed a <b>JSON-Schema config validation service</b> (AWS IAM + SigV4-signed requests) that blocks invalid changes before code review; zero invalid configs in production since rollout.</li>
+          <li>Built a <b>template-driven async workflow engine</b> on AWS Step Functions + Fargate supporting parallel execution, dependency management, and failure recovery.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow reveal">03 — Skills</div>
+    <h2 class="sec-title reveal">My toolkit.</h2>
+    <p class="sec-intro reveal">The languages, frameworks and services I reach for to build and ship.</p>
+    <div class="skill-grid">
+      <div class="skill-card reveal"><h4><span class="ic">💻</span> Languages</h4><div class="chips"><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">C++</span><span class="chip">C</span><span class="chip">SQL</span></div></div>
+      <div class="skill-card reveal"><h4><span class="ic">🎨</span> Frontend</h4><div class="chips"><span class="chip">React</span><span class="chip">Redux Toolkit</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Tailwind</span><span class="chip">Responsive UI</span></div></div>
+      <div class="skill-card reveal"><h4><span class="ic">⚙️</span> Backend</h4><div class="chips"><span class="chip">REST APIs</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">OOP</span><span class="chip">Design Patterns</span><span class="chip">Async Workflows</span></div></div>
+      <div class="skill-card reveal"><h4><span class="ic">☁️</span> Cloud & Data</h4><div class="chips"><span class="chip">AWS Lambda</span><span class="chip">API Gateway</span><span class="chip">Step Functions</span><span class="chip">S3</span><span class="chip">DynamoDB</span><span class="chip">Redis</span><span class="chip">MongoDB</span><span class="chip">MySQL</span></div></div>
+      <div class="skill-card reveal"><h4><span class="ic">🤖</span> AI & GenAI</h4><div class="chips"><span class="chip">Amazon Bedrock</span><span class="chip">LLM Applications</span><span class="chip">RAG</span><span class="chip">MCP</span><span class="chip">Tool Calling</span></div></div>
+      <div class="skill-card reveal"><h4><span class="ic">🧪</span> Practices</h4><div class="chips"><span class="chip">Unit Testing</span><span class="chip">Integration Testing</span><span class="chip">Debugging</span><span class="chip">Root Cause Analysis</span><span class="chip">Git</span><span class="chip">Code Review</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow reveal">04 — Projects</div>
+    <h2 class="sec-title reveal">Things I've built.</h2>
+    <p class="sec-intro reveal">Live, full-stack products — not slide decks.</p>
+    <div class="proj-grid">
+      <div class="proj reveal">
+        <div class="top"><div class="proj-icon">DS</div><span class="tag">Full-stack · Live</span></div>
+        <h3>DevSwipe</h3>
+        <p>A Tinder-for-developers app: swipe to connect, real-time chat, and a "Code DNA" engine that matches devs by their actual GitHub languages and topics via OAuth — plus auto-generated "why you matched" explanations and intent-based Topic Rooms (group chat).</p>
+        <div class="stack"><span>React 19</span><span>Vite</span><span>Node + Express</span><span>MongoDB</span><span>Socket.IO</span><span>JWT</span><span>GitHub OAuth</span></div>
+        <div class="links">
+          <a href="https://devtinder-web-opqj.onrender.com" target="_blank" rel="noopener">Live demo →</a>
+          <a href="https://github.com/shubhammittal92/devswipe" target="_blank" rel="noopener">Frontend ↗</a>
+          <a href="https://github.com/shubhammittal92/devtinder" target="_blank" rel="noopener">Backend ↗</a>
+        </div>
+      </div>
+      <div class="proj reveal">
+        <div class="top"><div class="proj-icon">AI</div><span class="tag">AI · Production</span></div>
+        <h3>Self-Service AI Platform</h3>
+        <p>At Amazon: a platform that lets engineering teams onboard tools and skills to a production AI assistant on their own — config registry with version history and diff review, plus a parallel onboarding-workflow engine on Step Functions &amp; Fargate.</p>
+        <div class="stack"><span>React</span><span>TypeScript</span><span>Java</span><span>AWS</span><span>DynamoDB</span><span>Step Functions</span></div>
+        <div class="links"><a href="#experience">See the impact →</a></div>
+      </div>
+      <div class="proj reveal">
+        <div class="top"><div class="proj-icon">⚡</div><span class="tag">Backend · Performance</span></div>
+        <h3>LLM Response Cache</h3>
+        <p>A Redis (ElastiCache) caching layer for an LLM service with customer-independent safeguards and event-driven invalidation — repeat-query latency dropped from 8–12s to 1–2s, serving ~17% of traffic straight from cache.</p>
+        <div class="stack"><span>Java</span><span>Redis</span><span>AWS ElastiCache</span><span>Event-driven</span></div>
+        <div class="links"><a href="#experience">See the impact →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN SOURCE -->
+<section id="opensource">
+  <div class="wrap">
+    <div class="eyebrow reveal">05 — Open Source</div>
+    <h2 class="sec-title reveal">Contributions in the wild.</h2>
+    <p class="sec-intro reveal">Real bugs, real fixes, real review — in projects I don't own.</p>
+    <div class="oss-list">
+      <div class="oss reveal"><span class="pr">jvm-mcp</span><span class="desc"><b>4 merged PRs</b> — JDBC URL parsing, Postgres schema reader fixes, and robustness improvements.</span><span class="st merged">Merged</span></div>
+      <div class="oss reveal"><span class="pr">payloadcms/payload</span><span class="desc"><b>PR #20038</b> — fixed refresh-token endpoint returning 500 instead of 403 on revoked sessions, with regression test.</span><span class="st open">Open</span></div>
+      <div class="oss reveal"><span class="pr">wanasit/chrono</span><span class="desc"><b>PR #708</b> — fixed "day after tomorrow" / "day before yesterday" returning an off-by-one date. 770/770 tests pass.</span><span class="st open">Open</span></div>
+    </div>
+    <div style="margin-top:28px" class="reveal">
+      <a href="https://github.com/shubhammittal92" target="_blank" rel="noopener" class="btn btn-ghost">See all on GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="text-align:center">06 — Contact</div>
+    <h2 class="sec-title reveal grad-text">Let's build something.</h2>
+    <p class="reveal">I'm open to SDE, full-stack and AI engineering roles. If you're hiring or just want to talk shop, my inbox is open.</p>
+    <div class="contact-actions reveal">
+      <a href="mailto:shubmittal.25@gmail.com" class="btn btn-primary">shubmittal.25@gmail.com</a>
+      <a href="https://www.linkedin.com/in/shubham-mittal-ab165321b/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Designed &amp; built by Shubham Mittal · <span class="mono">Java · React · TypeScript · AWS</span></p>
+    <p style="margin-top:6px;color:var(--faint)">© <span id="yr"></span> Shubham Mittal</p>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // nav scroll state
+  const header = document.getElementById('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 30));
+  // mobile menu
+  const burger = document.getElementById('burger'), links = document.getElementById('navLinks');
+  burger.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 6 * 60) + 'ms'; io.observe(el); });
+</script>
+</body>
+</html>
