@@ -200,9 +200,36 @@
     .hero-actions{width:100%}
     .btn{flex:1;justify-content:center}
   }
+  /* ---- interactive layers ---- */
+  .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:var(--grad);box-shadow:0 0 12px #a78bfa88}
+  #heroCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .hero .wrap{position:relative;z-index:1}
+  .spotlight{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:40;transform:translate(-50%,-50%);
+    background:radial-gradient(circle,#6ee7ff1f 0%,transparent 62%);opacity:0;transition:opacity .3s;mix-blend-mode:screen}
+  @media(hover:hover) and (pointer:fine){.spotlight.on{opacity:1}}
+  .tilt{transform-style:preserve-3d;will-change:transform}
+  .tilt .sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;
+    background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),#ffffff22,transparent 45%)}
+  .tilt:hover .sheen{opacity:1}
+  .cmdk-hint{position:fixed;bottom:20px;right:20px;z-index:45;font-family:'JetBrains Mono';font-size:.74rem;color:var(--faint);
+    border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:999px;backdrop-filter:blur(8px);opacity:.85;cursor:pointer}
+  .cmdk-hint b{color:var(--accent)}
+  .cmdk-back{position:fixed;inset:0;z-index:100;background:#030509cc;backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center}
+  .cmdk-back.open{display:flex}
+  .cmdk{margin-top:12vh;width:min(560px,92vw);background:var(--bg-2);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .cmdk input{width:100%;padding:18px 20px;border:0;background:transparent;color:var(--ink);font-size:1.05rem;font-family:'Inter',sans-serif;outline:none;border-bottom:1px solid var(--line)}
+  .cmdk-list{max-height:52vh;overflow:auto;padding:8px}
+  .cmdk-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;color:var(--muted);cursor:pointer;font-size:.95rem}
+  .cmdk-item .em{font-size:1.1rem}
+  .cmdk-item .k{margin-left:auto;font-family:'JetBrains Mono';font-size:.72rem;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+  .cmdk-item.sel{background:var(--surface);color:var(--ink)}
+  @media(max-width:700px){.cmdk-hint{display:none}}
+  @media(prefers-reduced-motion:reduce){#heroCanvas{display:none}}
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="spotlight" id="spotlight"></div>
 <div class="bg-orbs"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
 <div class="grid-bg"></div>
 
@@ -232,6 +259,7 @@
 <main id="top">
 <!-- HERO -->
 <section class="hero">
+  <canvas id="heroCanvas"></canvas>
   <div class="wrap">
     <div class="badge reveal"><span class="dot"></span> Open to SDE / Full-stack · AI roles</div>
     <h1 class="reveal">Hi, I'm Shubham.<br><span class="grad-text">I build products that ship.</span></h1>
@@ -276,7 +304,7 @@
       <div class="stat-cards reveal">
         <div class="stat"><div class="n grad-text">1928</div><div class="l">LeetCode rating · Knight (top 3.87%)</div></div>
         <div class="stat"><div class="n grad-text">1,100+</div><div class="l">DSA problems solved</div></div>
-        <div class="stat"><div class="n grad-text">6+</div><div class="l">Merged / open OSS pull requests</div></div>
+        <div class="stat"><div class="n grad-text">8</div><div class="l">Merged / open OSS pull requests</div></div>
         <div class="stat"><div class="n grad-text">~17%</div><div class="l">LLM traffic served from cache I built</div></div>
       </div>
     </div>
@@ -424,6 +452,124 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: .12 });
   document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 6 * 60) + 'ms'; io.observe(el); });
+</script>
+
+<!-- command palette -->
+<div class="cmdk-hint" id="cmdkHint">Press <b>/</b> or <b>⌘K</b></div>
+<div class="cmdk-back" id="cmdkBack">
+  <div class="cmdk" role="dialog" aria-label="Command palette">
+    <input id="cmdkInput" placeholder="Jump to a section, open a link, or type 'party'…" autocomplete="off" spellcheck="false"/>
+    <div class="cmdk-list" id="cmdkList"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* scroll progress */
+  var sp=document.getElementById('scrollProgress');
+  function prog(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;sp.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}
+  addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
+
+  /* cursor spotlight */
+  if(finePointer){
+    var slp=document.getElementById('spotlight');
+    addEventListener('pointermove',function(e){slp.classList.add('on');slp.style.left=e.clientX+'px';slp.style.top=e.clientY+'px';});
+  }
+
+  /* 3D tilt on cards */
+  if(finePointer && !reduce){
+    document.querySelectorAll('.proj,.skill-card').forEach(function(card){
+      card.classList.add('tilt');
+      var sh=document.createElement('span');sh.className='sheen';card.appendChild(sh);
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+        card.style.transform='perspective(800px) rotateY('+((px-.5)*8).toFixed(2)+'deg) rotateX('+((.5-py)*8).toFixed(2)+'deg) translateY(-6px)';
+        card.style.setProperty('--mx',(px*100)+'%');card.style.setProperty('--my',(py*100)+'%');
+      });
+      card.addEventListener('pointerleave',function(){card.style.transform='';});
+    });
+  }
+
+  /* hero particle constellation that reacts to the cursor */
+  (function(){
+    var c=document.getElementById('heroCanvas');if(!c||reduce)return;
+    var ctx=c.getContext('2d'),P=[],mouse={x:-999,y:-999},W,H,DPR=Math.min(devicePixelRatio||1,2);
+    function accent(){return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#6ee7ff';}
+    function rgba(a){var h=accent();if(h[0]!=='#')return h;var n=parseInt(h.slice(1),16);return'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';}
+    function size(){var r=c.getBoundingClientRect();W=r.width;H=r.height;c.width=W*DPR;c.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+      var n=Math.max(26,Math.min(70,Math.round(W*H/16000)));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});}
+    function tick(){ctx.clearRect(0,0,W,H);
+      for(var i=0;i<P.length;i++){var p=P[i],dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);
+        if(d<120&&d>0){p.vx+=dx/d*.25;p.vy+=dy/d*.25;}
+        p.vx*=.98;p.vy*=.98;p.x+=p.vx;p.y+=p.vy;
+        if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+        p.x=Math.max(0,Math.min(W,p.x));p.y=Math.max(0,Math.min(H,p.y));
+        ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,6.3);ctx.fillStyle=rgba(.7);ctx.fill();
+        for(var j=i+1;j<P.length;j++){var q=P[j],dd=Math.hypot(p.x-q.x,p.y-q.y);
+          if(dd<110){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=rgba(.5*(1-dd/110));ctx.lineWidth=1;ctx.stroke();}}}
+      requestAnimationFrame(tick);}
+    var hero=c.closest('.hero');
+    hero.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+    hero.addEventListener('pointerleave',function(){mouse.x=mouse.y=-999;});
+    addEventListener('resize',size);size();tick();
+  })();
+
+  /* confetti burst (easter egg) */
+  function confetti(){
+    var cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;z-index:200;pointer-events:none';
+    document.body.appendChild(cv);var x=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight;
+    var cols=['#6ee7ff','#a78bfa','#f0abfc','#34d399','#fbbf24'],bits=[],t=0;
+    for(var i=0;i<140;i++)bits.push({x:W/2,y:H/3,vx:(Math.random()-.5)*14,vy:Math.random()*-15-4,c:cols[i%cols.length],r:Math.random()*6+3,a:1});
+    (function run(){x.clearRect(0,0,W,H);t++;var alive=false;
+      bits.forEach(function(b){b.vy+=.4;b.x+=b.vx;b.y+=b.vy;b.a-=.012;if(b.a>0){alive=true;x.globalAlpha=b.a;x.fillStyle=b.c;x.fillRect(b.x,b.y,b.r,b.r);}});
+      if(alive&&t<240)requestAnimationFrame(run);else cv.remove();})();
+  }
+
+  /* command palette ( / or Cmd/Ctrl+K ) */
+  var back=document.getElementById('cmdkBack'),input=document.getElementById('cmdkInput'),list=document.getElementById('cmdkList'),hint=document.getElementById('cmdkHint');
+  function go(h){location.hash=h;} function open(u){window.open(u,'_blank','noopener');}
+  var CMDS=[
+    {e:'🏠',t:'Home',run:function(){go('#top');}},
+    {e:'🧑‍💻',t:'About',run:function(){go('#about');}},
+    {e:'💼',t:'Experience',run:function(){go('#experience');}},
+    {e:'🛠️',t:'Skills',run:function(){go('#skills');}},
+    {e:'🚀',t:'Projects',run:function(){go('#projects');}},
+    {e:'🌍',t:'Open Source',run:function(){go('#opensource');}},
+    {e:'✉️',t:'Contact',run:function(){go('#contact');}},
+    {e:'📄',t:'Download résumé',run:function(){var a=document.createElement('a');a.href='Shubham_Mittal_Resume.pdf';a.download='';a.click();}},
+    {e:'🐙',t:'Open GitHub',run:function(){open('https://github.com/shubhammittal92');}},
+    {e:'🔗',t:'Open LinkedIn',run:function(){open('https://www.linkedin.com/in/shubham-mittal-ab165321b/');}},
+    {e:'🧩',t:'Open LeetCode',run:function(){open('https://leetcode.com/u/ShubbhAM9111/');}},
+    {e:'🌓',t:'Toggle theme',k:'t',run:function(){document.getElementById('themeToggle').click();}},
+    {e:'🎉',t:'Party mode',run:confetti}
+  ];
+  var sel=0,shown=CMDS.slice();
+  function render(){list.innerHTML='';shown.forEach(function(cmd,i){
+    var d=document.createElement('div');d.className='cmdk-item'+(i===sel?' sel':'');
+    d.innerHTML='<span class="em">'+cmd.e+'</span><span>'+cmd.t+'</span>'+(cmd.k?'<span class="k">'+cmd.k+'</span>':'');
+    d.addEventListener('click',function(){fire(cmd);});list.appendChild(d);});}
+  function fire(cmd){close();cmd.run();}
+  function openP(){back.classList.add('open');input.value='';shown=CMDS.slice();sel=0;render();setTimeout(function(){input.focus();},30);}
+  function close(){back.classList.remove('open');}
+  input.addEventListener('input',function(){var q=input.value.toLowerCase();shown=CMDS.filter(function(c){return c.t.toLowerCase().indexOf(q)>-1;});sel=0;render();});
+  input.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,shown.length-1);render();}
+    else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);render();}
+    else if(e.key==='Enter'){e.preventDefault();if(shown[sel])fire(shown[sel]);}
+    else if(e.key==='Escape'){close();}});
+  back.addEventListener('click',function(e){if(e.target===back)close();});
+  hint.addEventListener('click',openP);
+  addEventListener('keydown',function(e){
+    var typing=/input|textarea/i.test(e.target.tagName||'');
+    if((e.key==='/'&&!typing)||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openP();}});
+
+  /* konami -> party */
+  var ks=[38,38,40,40,37,39,37,39,66,65],kp=[];
+  addEventListener('keydown',function(e){kp.push(e.keyCode);kp=kp.slice(-ks.length);if(ks.every(function(v,i){return kp[i]===v;}))confetti();});
+})();
 </script>
 </body>
 </html>
